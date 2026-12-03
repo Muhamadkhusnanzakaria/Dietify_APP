@@ -1,0 +1,27 @@
+<%- include("partials/header") %>
+
+<div class="container py-5" style="max-width: 600px;">
+  <h2 class="mb-4 text-success">Ubah Profil</h2>
+
+  <form action="/profile/edit" method="POST">
+    <div class="mb-3">
+      <label class="form-label">Nama</label>
+      <input type="text" name="name" value="<%= user.name %>" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" value="<%= user.email %>" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password Baru <small class="text-muted">(opsional)</small></label>
+      <input type="password" name="password" class="form-control" placeholder="Biarkan kosong jika tidak ingin mengubah">
+    </div>
+
+    <button type="submit" class="btn btn-success px-3 py-2 fw-semibold rounded-pill shadow-sm ms-2">Simpan Perubahan</button>
+    <a href="/profile" class="btn btn-secondary ms-3">Batal</a>
+  </form>
+</div>
+
+<%- include("partials/footer") %>

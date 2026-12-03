@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "gen-lang-client-0053570344",
+  "private_key_id": "2813118d697b7b3334028afd3df041f491d58d2d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDAPaFnxqVtF9c7\nE8LsX5DB4Qlt4XGwyZG0Ac8TRwcAbluVVrYWL4Fg0Nc8Gt69pxlagTPu+DuuqEo0\n9kvD8dbh5toR55PWXccPdU8uN1+Tf73jZc6C41Ff+igmnCxUn6Bvnz2mxOMYVOZL\naMP00CHwcsb4wf4VMzJ1ZibzfhcJZUKmHbZsgYh3B0SJzC4UtKMd/WC3S5Cotxq3\njhOXk4C9B/RcuAGffe/ip8O28z7jcRcKpCodeGacAkl6Kl71zw6buuUYH/qN1Vdb\nX+a98/uxcLNLea2u66cbPOHkXhe4nBiI1T8f2bZ410QbYXLcGC4mkYame5/hy1TK\nAhi+2HKPAgMBAAECggEABrsBqCb5yrh/dheKhwkPgeI1mM3AU76y5bj8fYHKmnbC\nqRdYl61BG9kj9/w+2Sf9CMCmR1MUj9hfhLwsyebxLYaOEvtnHyW4Xu+t/oG8zGa4\nCLqbQNThl/kjp7pnCO1vygiquWiCROtQBsrbtXoF/iuekL4F/csFlLunWHYNK2x7\nD7vjZIkNoKm0v8ftQJRRuoaJPqKLehNOdLfcFfy8/OhugSk7eojlfHDWv2Dz4dXo\nT57KOKO214OnCvZ7AUjxDLOd99UwHPMs6biuXh9+Dt7H8lx7rooorNz5D1yjkQoC\nBoCUuxo5qwxWF29OCHWdTHPaTPRbUs7qzzElA5YOMQKBgQDzThQ0Ie0LEUWfIy+3\nGb+rx1SkHW/wuVm8M53Zh1IXdazU3laJ3gKOR3EM0ZlMOVQTU6c9FKNMZrLGz7qP\nBgxexh3ArDF124NAdYWmYJ/59kzVLU/B93m3KEzUXqnMQqY5kcscd4Ers/R0fhdH\naZoI55UDmyF/9Pm8tngZbtxkEQKBgQDKRXdWLGf0a3cSEpQX3X5/wGYnhdq4Pn4q\n6TWzoyiW5SBj/O6Ir09O77FPY67vnrNlZGoBIAviyaUiiMujjrMV2arnAd2tWU97\nmjJh+CYTNQyuZ8C0Uad3rD2ovHao4brXtjRzW95lsmujLckycl1e3XTQKVjdzP59\nAhVTom2MnwKBgQDMBuSgVva9ei1k5o/Dvn7hoNTUjq7pMbUTQkGTQYvQimh1VUFC\neX6xKy2c70LbDZP4ZQTwDpdloRU37Mhn2U2USBR5FqyfRYXKDwMVYx+j8Cu79DRW\n1p0lv1C2Ie/HjvhvfFfTtk8Gg/Bxo68HvoFiCDkIfhVYhOjLnEQYJ8P+0QKBgQCf\necuQFqzTidM0XY+DjW/KG5CvQprivurMvFhJzK8Y4Yf7LZWIEOhvrQ3YMRjg9fgt\nTdFCF9knMqLPKpmb18ucw6Q6RD9aCFthcX6dvX+PjzjzXPwTb3mhIhzvJ8BKgMbG\ngnKyLVGYTucMnfHOo1q4i9QotyDIp3JSb00PRrYmswKBgGT53EIDgq6rs0SeaAIG\nF3wdIPT3M/6ndJZTYG6Xw2OKVMjcHXddxsphRS8eqYXm2faOcEyhXGiM1/MruVSl\nUm1qmsuv99ck6SOrrGr9XQzJo8rHUfIZxQ4wqgdHnzRErR37dLBbU/eeYPZ6rkv8\nOl8tXJsyE4r5LJGLK2HfY3KB\n-----END PRIVATE KEY-----\n",
+  "client_email": "dietifyapp@gen-lang-client-0053570344.iam.gserviceaccount.com",
+  "client_id": "108719633786070329659",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dietifyapp%40gen-lang-client-0053570344.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

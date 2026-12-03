@@ -1,0 +1,151 @@
+<%- include("partials/header") %>
+
+<div class="container py-2">
+  <h1 class="mb-5 text-center fw-bold text-success">Profil Pengguna</h1>
+
+  <!-- Kartu Profil -->
+  <div class="card shadow-sm border-success mb-5 mx-auto" style="max-width: 800px;">
+    <div class="row g-0 align-items-center flex-column flex-md-row">
+      
+      <!-- Gambar Profil (atas di HP, kanan di desktop) -->
+      <div class="col-md-4 text-center p-4 border-bottom border-md-start border-md-bottom-0 border-success">
+        <img src="/images/logo.png" alt="Foto Pengguna"
+             style="width: 120px; height: 120px; object-fit: contain; border-radius: 10px; border: 3px solid #198754;">
+      </div>
+
+      <!-- Detail Pengguna -->
+      <div class="col-md-8 p-4 text-center text-md-start">
+        <h5 class="fw-semibold text-success mb-2"><i class="bi bi-person-circle"></i> Nama</h5>
+        <p class="fs-5 mb-3"><%= user.name %></p>
+
+        <h5 class="fw-semibold text-success mb-2"><i class="bi bi-envelope-fill"></i> Email</h5>
+        <p class="fs-5 mb-4"><%= user.email %></p>
+
+        <!-- Tombol Ubah Profil -->
+        <a href="/profile/edit" class="btn btn-outline-success d-inline-flex align-items-center gap-2 px-4 py-2">
+          <i class="bi bi-pencil-fill"></i> Ubah Profil
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Aksi -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-5 mx-auto" style="max-width: 800px;">
+    <a href="/index" class="btn btn-success fw-semibold shadow-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+      <i class="bi bi-arrow-repeat"></i> Hitung Kalori Anda
+    </a>
+    <button id="toggleHistoryBtn" class="btn btn-outline-success fw-semibold shadow-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+      <i class="bi bi-file-earmark-text"></i> Lihat Riwayat
+    </button>
+  </div>
+
+  <!-- Riwayat -->
+  <div id="historySection" style="display: none;">
+    <h3 class="mb-4 text-success text-center">Riwayat Perhitungan Kalori</h3>
+
+    <% if (history.length === 0) { %>
+      <p class="text-muted text-center fs-5">Belum ada riwayat perhitungan.</p>
+    <% } else { %>
+      <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-success text-center">
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama</th>
+              <th>Usia</th>
+              <th>Gender</th>
+              <th>Tinggi (cm)</th>
+              <th>Berat (kg)</th>
+              <th>Tujuan</th>
+              <th>Aktivitas</th>
+              <th>BMR</th>
+              <th>TDEE</th>
+              <th>Rekomendasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% history.forEach(row => { %>
+              <tr class="text-center">
+                <td><%= row.created_at.toISOString().split('T')[0] %></td>
+                <td><%= row.name %></td>
+                <td><%= row.age %></td>
+                <td><%= row.gender === 'male' ? 'Laki-laki' : 'Perempuan' %></td>
+                <td><%= row.height %></td>
+                <td><%= row.weight %></td>
+                <td><%= row.goal.charAt(0).toUpperCase() + row.goal.slice(1) %></td>
+                <td><%= row.activity %></td>
+                <td><%= row.bmr.toFixed(2) %></td>
+                <td><%= row.tdee.toFixed(2) %></td>
+                <td><%= row.recommended.toFixed(2) %></td>
+                <td>
+                  <button 
+                    class="btn btn-sm btn-outline-danger delete-btn" 
+                    data-id="<%= row.id %>" 
+                    title="Hapus Riwayat">
+                  <i class="bi bi-trash"></i>
+                  </button>
+              </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Toggle JS -->
+<script>
+  const toggleBtn = document.getElementById('toggleHistoryBtn');
+  const historySection = document.getElementById('historySection');
+
+  toggleBtn.addEventListener('click', () => {
+    const isVisible = historySection.style.display === 'block';
+    historySection.style.display = isVisible ? 'none' : 'block';
+    toggleBtn.innerHTML = isVisible
+      ? '<i class="bi bi-file-earmark-text"></i> Lihat Riwayat'
+      : '<i class="bi bi-x-circle"></i> Tutup Riwayat';
+  });
+</script>
+
+<script>
+  const deleteButtons = document.querySelectorAll(".delete-btn");
+
+  deleteButtons.forEach(button => {
+    button.addEventListener("click", async () => {
+      const id = button.getAttribute("data-id");
+
+      const confirmed = confirm("Yakin ingin menghapus riwayat ini?");
+      if (!confirmed) return;
+
+      try {
+        const response = await fetch(`/profile/history/delete/${id}`, {
+          method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Hapus baris dari tabel tanpa reload
+          const row = button.closest("tr");
+          row.remove();
+
+          // Jika tidak ada sisa riwayat, tampilkan pesan
+          if (document.querySelectorAll("tbody tr").length === 0) {
+            document.querySelector("#historySection").innerHTML = `
+              <p class="text-muted text-center fs-5">Belum ada riwayat perhitungan.</p>
+            `;
+          }
+        } else {
+          alert(result.message || "Gagal menghapus data.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Terjadi kesalahan saat menghapus.");
+      }
+    });
+  });
+</script>
+
+<%- include("partials/footer") %>

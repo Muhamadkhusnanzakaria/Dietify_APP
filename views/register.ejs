@@ -1,0 +1,70 @@
+<%- include("partials/header") %>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow border-success mt-5 pt-5">
+        <div class="bg-light text-black text-center">
+          <h4 class="mb-0">Daftar Akun Baru 📝</h4>
+        </div>
+        <div class="card-body bg-light p-4">
+          <p class="text-secondary text-center mb-4">
+            Daftarkan akun Dietify Anda dan mulai perjalanan hidup sehat sekarang juga.
+          </p>
+          <form action="/register" method="POST">
+            <div class="mb-3">
+              <label for="name" class="form-label fw-semibold text-success">Nama Lengkap</label>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                class="form-control border-success"
+                placeholder="Nama Lengkap"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold text-success">Alamat Email</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                class="form-control border-success"
+                placeholder="contoh@dietify.com"
+                required
+              />
+            </div>
+            <div class="mb-3 position-relative">
+              <label for="password" class="form-label fw-semibold text-success">Kata Sandi</label>
+              <input
+                type="password"
+                name="password"
+                id="password"
+                class="form-control border-success pe-5"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="d-grid">
+              <button class="btn btn-success px-4 py-2 fw-semibold rounded-pill shadow-sm">Daftar</button>
+            </div>
+          </form>
+
+          <p class="mt-3 text-center text-muted">
+            Sudah punya akun?
+            <a href="/login" class="text-decoration-none text-success fw-semibold">Masuk di sini</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function togglePassword() {
+    const input = document.getElementById("password");
+    input.type = input.type === "password" ? "text" : "password";
+  }
+</script>
+
+<%- include("partials/footer") %>

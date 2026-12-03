@@ -1,0 +1,70 @@
+<%- include("partials/header") %>
+
+<div class="container py-5">
+  <h1 class="mb-4 text-center fw-bold text-success">Perhitungan Kalori Harian Anda</h1>
+
+  <% if (typeof user !== 'undefined') { %>
+    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-light rounded shadow-sm">
+      <h5 class="mb-0 text-success">Halo, <%= user.name %> 👋</h5>
+      <a href="/profile" class="btn btn-outline-info btn-sm text-black">Lihat Profile</a>
+    </div>
+  <% } %>
+
+  <div class="card shadow border-success">
+    <div class="card-body p-4">
+      <form action="/calculate" method="POST" class="row g-4">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold text-success">Nama</label>
+          <p class="form-control-plaintext ps-2"><%= user.name %></p>
+        </div>
+        <div class="col-md-3">
+          <label for="age" class="form-label fw-semibold text-success">Usia (tahun)</label>
+          <input type="number" id="age" name="age" class="form-control border-success" placeholder="Contoh: 25" required>
+        </div>
+        <div class="col-md-3">
+          <label for="gender" class="form-label fw-semibold text-success">Jenis Kelamin</label>
+          <select id="gender" name="gender" class="form-select border-success" required>
+            <option value="" disabled selected>Pilih</option>
+            <option value="male">Laki-laki</option>
+            <option value="female">Perempuan</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="height" class="form-label fw-semibold text-success">Tinggi Badan (cm)</label>
+          <input type="number" id="height" name="height" class="form-control border-success" placeholder="Contoh: 170" required>
+        </div>
+        <div class="col-md-3">
+          <label for="weight" class="form-label fw-semibold text-success">Berat Badan (kg)</label>
+          <input type="number" id="weight" name="weight" class="form-control border-success" placeholder="Contoh: 65" required>
+        </div>
+        <div class="col-md-3">
+          <label for="goal" class="form-label fw-semibold text-success">Tujuan Diet</label>
+          <select id="goal" name="goal" class="form-select border-success" required>
+            <option value="" disabled selected>Pilih</option>
+            <option value="lose">Menurunkan</option>
+            <option value="maintain">Menjaga</option>
+            <option value="gain">Menaikkan</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="activity" class="form-label fw-semibold text-success">Aktivitas Fisik</label>
+          <select id="activity" name="activity" class="form-select border-success" required>
+            <option value="" disabled selected>Pilih tingkat aktivitas</option>
+            <option value="1.2">Tidak aktif (1.2)</option>
+            <option value="1.375">Agak aktif (1.375)</option>
+            <option value="1.55">Cukup aktif (1.55)</option>
+            <option value="1.725">Sangat aktif (1.725)</option>
+            <option value="1.9">Super aktif (1.9)</option>
+          </select>
+        </div>
+        <div class="col-12 text-center mt-3">
+          <button type="submit" class="btn btn-success btn-lg px-4 py-2 fw-semibold shadow-sm">
+            Hitung Kalori
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

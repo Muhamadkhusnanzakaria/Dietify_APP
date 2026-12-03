@@ -1,0 +1,298 @@
+/* style.css */
+
+/* Reset margin dan padding untuk elemen dasar */
+body, h1, h2, h3, h4, h5, h6, p, form {
+  margin: 0;
+  padding: 0;
+}
+
+/* Body font dan background */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa; /* warna background terang */
+  color: #212529; /* warna teks gelap untuk keterbacaan */
+  min-height: 100vh;
+}
+
+/* Navbar styling tambahan */
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* Card shadow dan border */
+.card {
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+/* Tombol utama */
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.btn-success {
+  background-color: #198754;
+  border-color: #198754;
+  font-size: 0.95rem;
+  padding: 0.4rem 1rem;     
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: #157347;
+  border-color: #146c43;
+}
+
+/* Form input border warna primer */
+.form-control.border-primary {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.form-control.border-primary:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Placeholder styling */
+::placeholder {
+  color: #6c757d;
+  opacity: 1;
+}
+
+/* Teks tautan khusus */
+a.text-primary {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.text-primary:hover {
+  text-decoration: underline;
+}
+
+/* Paragraf dan teks */
+.text-secondary {
+  color: #6c757d !important;
+}
+
+/* Margin utility untuk form */
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+/* Center text */
+.text-center {
+  text-align: center !important;
+}
+
+.bg-success-gradient {
+  background: linear-gradient(135deg, #28a745, #146c43);
+  color: white;
+}
+
+.bg-success-opacity {
+  background-color: rgba(152, 238, 198, 0.8); /* Bootstrap success (#198754) with 80% opacity */
+  color: white;
+}
+
+.navbar.bg-success {
+  background-color: rgba(97, 201, 152, 0.973) !important; /* Bootstrap success color + opacity */
+  backdrop-filter: blur(4px); /* Tambahan efek blur jika ingin modern look */
+}
+
+.custom-navbar {
+  background-color: rgba(25, 135, 84, 0.9) !important; /* success with opacity */
+  backdrop-filter: blur(4px); /* Optional: adds blur for modern feel */
+  z-index: 1050;
+}
+
+body {
+  padding-top: 70px; /* Hanya untuk mencegah form tertutup sepenuhnya saat pertama kali dimuat */
+}
+
+/* Custom styles for hasil kalori with animation */
+
+.container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 15px rgba(0, 128, 0, 0.15);
+  background-color: #f9fdf9;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 128, 0, 0.3);
+}
+
+.list-group-item {
+  font-size: 1.1rem;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-bottom: 1px solid #d1e7dd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #e9f4e9;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+  transition: background-color 0.3s ease;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.list-group-item:last-child {
+  margin-bottom: 0;
+}
+
+.list-group-item:hover {
+  background-color: #d4edda;
+}
+
+.badge {
+  font-size: 1.2rem;
+  padding: 0.6em 1.2em;
+  border-radius: 50px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 5px rgba(0, 128, 0, 0.15);
+  font-weight: 600;
+  background-color: #198754;
+  color: white;
+}
+
+.btn-outline-success {
+  font-weight: 600;
+  border-width: 2.5px;
+  border-radius: 50px;
+  padding: 0.65rem 2.5rem;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover {
+  background-color: #198754;
+  color: white;
+  box-shadow: 0 6px 15px rgba(25, 135, 84, 0.6);
+  border-color: #198754;
+}
+
+.text-success {
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #198754;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    margin: 1rem;
+  }
+}
+
+/* custom card styles */
+.card {
+  border-radius: 1rem;
+  border: 1px solid #c6f6d5;
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(72, 187, 120, 0.25);
+}
+
+/* custom button styles */
+.btn-success {
+  background: linear-gradient(135deg, #38a169 0%, #68d391 100%);
+  border: none;
+  font-weight: 600;
+  font-size: 1.25rem;
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  box-shadow: 0 6px 14px rgba(56, 161, 105, 0.4);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-success:hover {
+  background: linear-gradient(135deg, #2f855a 0%, #48bb78 100%);
+  box-shadow: 0 10px 30px rgba(72, 187, 120, 0.6);
+}
+
+/* fitur list custom styles */
+ul.features-list {
+  list-style: none;
+  padding-left: 0;
+}
+ul.features-list li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+ul.features-list li::before {
+  content: "✔️";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.badge.bg-success {
+  background-color: #198754 !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
